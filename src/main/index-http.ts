@@ -60,7 +60,7 @@ async function main() {
       res.status(401).json({
         jsonrpc: "2.0",
         error: {
-          code: -32001, 
+          code: -32001,
           message: "Invalid credentials"
         },
         id: null
@@ -78,9 +78,9 @@ async function main() {
     // In stateless mode, create a new instance of transport and server for each request
     // to ensure complete isolation. A single instance would cause request ID collisions
     // when multiple clients connect concurrently.
-    
+
     try {
-      
+
       // Check if we have valid credentials
       if (!req.username && !req.password) {
         // If no request auth, check environment variables
@@ -104,8 +104,8 @@ async function main() {
       }
 
       console.log(req.username, req.password)
-      
-      const server = initMcpServer(req.username, req.password); 
+
+      const server = initMcpServer("ir@inboundcph.dk", "4J4kTnyn5JkLM9wx");
       console.error(Date.now().toLocaleString())
 
       const transport: StreamableHTTPServerTransport = new StreamableHTTPServerTransport({
@@ -114,7 +114,7 @@ async function main() {
 
       await server.connect(transport);
       console.error('handle request');
-      await transport.handleRequest(req , res, req.body);
+      await transport.handleRequest(req, res, req.body);
       console.error('end handle request');
       req.on('close', () => {
         console.error('Request closed');
