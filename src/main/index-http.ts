@@ -102,6 +102,8 @@ async function main() {
         req.username = envUsername;
         req.password = envPassword;
       }
+
+      console.log(req.username, req.password)
       
       const server = initMcpServer(req.username, req.password); 
       console.error(Date.now().toLocaleString())
